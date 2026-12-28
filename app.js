@@ -58,13 +58,36 @@ function hideNotice() {
   els.noticeBar.hidden = true;
 }
 
+const CATEGORY_IMAGES = {
+  1: "./images/rice.jpng.webp",
+  2: "./images/floor.jpng.webp",
+  3: "./images/oil.jpng.webp",
+  4: "./images/spices.jpng.webp",
+  5: "./images/lentils.jpg",
+  6: "./images/tea.jpg",
+  7: "./images/dairy.jpg",
+  8: "./images/snacks.jpg",
+  9: "./images/beverages.jpg",
+  10: "./images/household.jpg",
+  11: "./images/frozen.jpg",
+};
+
 function imageFor(product) {
+  const name = product.name.toLowerCase();
+  if (name.includes("salt") || name.includes("sugar")) return "./images/chinessalt.jpng.webp";
+  if (CATEGORY_IMAGES[product.category_id]) return CATEGORY_IMAGES[product.category_id];
   const catName = (state.categories.find((c) => c.category_id === product.category_id)?.name || "").toLowerCase();
-  const text = `${product.name} ${catName}`.toLowerCase();
+  const text = `${name} ${catName}`;
   if (text.includes("oil") || text.includes("ghee")) return "./images/oil.jpng.webp";
   if (text.includes("flour") || text.includes("atta") || text.includes("wheat")) return "./images/floor.jpng.webp";
-  if (text.includes("salt") || text.includes("sugar")) return "./images/chinessalt.jpng.webp";
-  if (text.includes("spice") || text.includes("masala") || text.includes("chili") || text.includes("tea")) return "./images/spices.jpng.webp";
+  if (text.includes("lentil") || text.includes("dal") || text.includes("daal")) return "./images/lentils.jpg";
+  if (text.includes("tea") || text.includes("chai")) return "./images/tea.jpg";
+  if (text.includes("milk") || text.includes("dairy") || text.includes("yogurt")) return "./images/dairy.jpg";
+  if (text.includes("chip") || text.includes("snack") || text.includes("biscuit")) return "./images/snacks.jpg";
+  if (text.includes("juice") || text.includes("drink") || text.includes("beverage")) return "./images/beverages.jpg";
+  if (text.includes("detergent") || text.includes("soap") || text.includes("clean")) return "./images/household.jpg";
+  if (text.includes("frozen") || text.includes("samosa")) return "./images/frozen.jpg";
+  if (text.includes("spice") || text.includes("masala") || text.includes("chili")) return "./images/spices.jpng.webp";
   return "./images/rice.jpng.webp";
 }
 
